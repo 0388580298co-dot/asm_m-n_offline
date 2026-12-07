@@ -74,7 +74,7 @@ Nếu chưa có API key, các chức năng AI sẽ trả thông báo chưa cấu
 
 - Ứng dụng áp dụng migration SQL Server `202612070001_InitialCreate` bằng `Database.MigrateAsync()` khi khởi động, sau đó seed roles, tài khoản demo và khóa học mẫu.
 - Nếu bạn đã chạy phiên bản cũ dùng `EnsureCreated`, hãy xóa database demo `AIStudyHub2026` trong SQL Server Object Explorer trước lần chạy phiên bản migration đầu tiên. Không xóa database chứa dữ liệu thật.
-- Migration baseline hiện có thể khởi tạo database mới. Trước khi triển khai thật, cần bổ sung EF Core Model Snapshot và kiểm thử nâng cấp từ schema cũ.
+- Migration baseline hiện có thể khởi tạo database mới. Migration baseline đã có cho database mới. Khi phát triển các phiên bản tiếp theo, cần tạo và commit EF Core Model Snapshot tương ứng trước khi scaffold migration tiếp theo; kiểm thử nâng cấp từ schema cũ trước khi triển khai thật.
 - Có thể ghi đè secret bằng biến môi trường: `Jwt__Key` (chuỗi ngẫu nhiên dài tối thiểu 32 ký tự), `Ai__ApiKey`, `ConnectionStrings__DefaultConnection`. Không dùng tài khoản demo, JWT key mẫu hoặc cấu hình mặc định cho môi trường production.
 - Cần chạy kiểm thử tích hợp trên SQL Server thực tế trước khi nghiệm thu; GitHub Actions hiện kiểm tra biên dịch .NET, không thay thế kiểm thử database/API.
 
@@ -83,14 +83,14 @@ Nếu chưa có API key, các chức năng AI sẽ trả thông báo chưa cấu
 | Nhóm | Endpoint |
 |---|---|
 | Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/refresh-token`, `GET /api/auth/me` |
-| Course | `GET /api/courses`, `GET /api/courses/{id}`, `POST /api/courses/{id}/enroll`, `GET /api/courses/mine` |
+| Course | `GET /api/courses`, `GET /api/courses/{id}`, `GET /api/courses/managed`, `POST /api/courses`, `POST /api/courses/{id}/publish`, `POST /api/courses/{id}/enroll`, `GET /api/courses/mine` |
 | Lesson | `GET /api/courses/{courseId}/lessons`, `POST /api/courses/{courseId}/lessons`, `PUT/DELETE /api/lessons/{id}` |
 | Progress | `GET /api/courses/{courseId}/progress`, `PUT /api/lessons/{lessonId}/progress` |
 | Discussion | `GET/POST /api/courses/{courseId}/discussion`, `DELETE /api/courses/{courseId}/discussion/{postId}` |
-| Admin | `GET /api/admin/users`, `PUT /api/admin/users/{id}/active`, `PUT /api/admin/users/{id}/role` |
+| Admin / Moderation | `GET /api/admin/users`, `PUT /api/admin/users/{id}/active`, `PUT /api/admin/users/{id}/role`, `PUT /api/moderation/users/{id}/active` |
 | AI | `POST /api/ai/assistant` |
 | Health | `GET /health` |
 
 ## Kiểm thử
 
-Xem `TEST_CASES.md`. Ghi kết quả thực tế, response body, thời gian phản hồi và ảnh chụp màn hình sau khi chạy trên môi trường của người kiểm thử.
+Xem `TEST_CASES.md`. Có thể chạy smoke test trên Windows sau khi khởi động ứng dụng: `powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1 -BaseUrl https://localhost:7043`. Nếu URL thực tế khác, truyền URL đang hiển thị trong terminal. Ghi kết quả thực tế, response body, thời gian phản hồi và ảnh chụp màn hình sau khi chạy trên môi trường của người kiểm thử.
