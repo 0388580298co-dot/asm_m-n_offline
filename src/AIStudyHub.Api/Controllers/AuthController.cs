@@ -1,0 +1,9 @@
+using AIStudyHub.Api.DTOs;using AIStudyHub.Api.Entities;using AIStudyHub.Api.Services;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Identity;using Microsoft.AspNetCore.Mvc;
+namespace AIStudyHub.Api.Controllers;
+[ApiController][Route("api/auth")]public class AuthController(UserManager<ApplicationUser> users,SignInManager<ApplicationUser> signIn,ITokenService tokens):ControllerBase{
+[AllowAnonymous][HttpPost("register")]public async Task<IActionResult>Register(RegisterDto d){var u=new ApplicationUser{UserName=d.Email,Email=d.Email,FullName=d.FullName};var r=await users.CreateAsync(u,d.Password);if(!r.Succeeded)return BadRequest(new{errors=r.Errors.Select(e=>e.Description)});await users.AddToRoleAsync(u,"Student");return Created("",new{message="Đăng ký thành công."});}
+[AllowAnonymous][HttpPost("login")]public async Task<IActionResult>Login(LoginDto d){var u=await users.FindByEmailAsync(d.Email);if(u==null||!u.IsActive||!(await signIn.CheckPasswordSignInAsync(u,d.Password,true)).Succeeded)return Unauthorized(new{message="Thông tin đăng nhập không hợp lệ."});return Ok(await tokens.CreateAsync(u));}
+[AllowAnonymous][HttpPost("refresh-token")]public async Task<IActionResult>Refresh(RefreshDto d){var t=await tokens.RefreshAsync(d.RefreshToken);return t==null?Unauthorized():Ok(t);}
+[Authorize][HttpPost("logout")]public async Task<IActionResult>Logout(RefreshDto d){await tokens.RevokeAsync(d.RefreshToken);return Ok(new{message="Đã đăng xuất."});}
+[Authorize][HttpGet("me")]public async Task<IActionResult>Me(){var u=await users.GetUserAsync(User);return Ok(new{u!.Id,u.Email,u.FullName,u.AvatarUrl,u.Bio,u.LearningGoal,roles=await users.GetRolesAsync(u)});}
+}
