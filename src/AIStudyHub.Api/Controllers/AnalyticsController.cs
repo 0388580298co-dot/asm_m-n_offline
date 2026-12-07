@@ -1,0 +1,3 @@
+using AIStudyHub.Api.Data;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Mvc;using Microsoft.EntityFrameworkCore;
+namespace AIStudyHub.Api.Controllers;
+[ApiController][Route("api/analytics")][Authorize(Policy="Analytics.View")]public class AnalyticsController(AppDbContext db):ControllerBase{[HttpGet("overview")]public async Task<IActionResult>Overview()=>Ok(new{courses=await db.Courses.CountAsync(),students=await db.Users.CountAsync(),enrollments=await db.Enrollments.CountAsync(),lessons=await db.Lessons.CountAsync()});}
