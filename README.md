@@ -32,7 +32,7 @@ Nền tảng học tập trực tuyến tích hợp AI, xây dựng bằng **ASP
 2. Mở `AIStudyHub.sln` bằng Visual Studio 2022.
 3. Đặt `src/AIStudyHub.Api` làm Startup Project.
 4. Kiểm tra connection string trong `src/AIStudyHub.Api/appsettings.json`. Mặc định dùng SQL Server LocalDB.
-5. Nếu database đã được tạo bởi phiên bản cũ, xóa database demo theo mục Cấu hình database và lưu ý. Chọn HTTPS profile và nhấn F5.
+5. Nếu database đã được tạo bởi phiên bản cũ, sao lưu trước và đọc mục Cấu hình database và lưu ý. Nếu cần chạy smoke test qua HTTPS lần đầu, chạy `dotnet dev-certs https --trust`. Chọn HTTPS profile và nhấn F5.
 
 ## Chạy bằng Terminal
 
