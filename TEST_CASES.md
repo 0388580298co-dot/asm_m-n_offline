@@ -20,6 +20,8 @@ Mật khẩu demo: `StudyHub@2026`
 | AUTH-08 | GET /api/admin/users bằng Admin | 200 |
 | AUTH-09 | POST /api/courses/{id}/enroll bằng Student | 200; enroll trùng 409 |
 | AUTH-10 | POST /api/courses bằng Student | 403 |
+| AUTH-11 | PUT /api/moderation/users/{id}/active bằng Moderator | 200; tài khoản bị khóa không đăng nhập/refresh được |
+| AUTH-12 | Moderator tự khóa tài khoản của mình | 400 |
 
 ## Course, lesson, progress, discussion và AI
 | ID | Request | Kỳ vọng |
