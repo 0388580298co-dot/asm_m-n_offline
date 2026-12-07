@@ -1,0 +1,48 @@
+# TEST_CASES — AI Study Hub 2026
+
+## Tài khoản seed
+Mật khẩu demo: StudyHub@2026
+- Admin: admin@aistudyhub.local
+- Moderator: moderator@aistudyhub.local
+- Mentor: mentor@aistudyhub.local
+- Student: student@aistudyhub.local
+
+## Auth & phân quyền
+| ID | Request | Kỳ vọng |
+|---|---|---|
+| AUTH-01 | POST /api/auth/login với Student | 200, JWT 15 phút + refresh token 7 ngày |
+| AUTH-02 | POST /api/auth/register | 201, tạo Student |
+| AUTH-03 | POST /api/auth/refresh-token token hợp lệ | 200, token mới và token cũ bị revoke |
+| AUTH-04 | Refresh lại token cũ | 401 |
+| AUTH-05 | GET /api/auth/me không token | 401 |
+| AUTH-06 | GET /api/admin/users bằng Student | 403 |
+| AUTH-07 | GET /api/analytics/overview bằng Student | 403 |
+| AUTH-08 | GET /api/admin/users bằng Admin | 200 |
+| AUTH-09 | POST /api/courses/{id}/enroll bằng Student | 200; enroll trùng 409 |
+| AUTH-10 | POST /api/courses bằng Student | 403 |
+
+## Course, lesson, discussion và AI
+| ID | Request | Kỳ vọng |
+|---|---|---|
+| API-01 | GET /api/courses?page=1&pageSize=5&level=Beginner | 200, tối đa 5 dòng |
+| API-02 | GET /api/courses?keyword=API&sort=newest | 200, tìm kiếm và sắp xếp |
+| API-03 | POST /api/courses bằng Mentor | 201 |
+| API-04 | PUT /api/courses/{id} bởi Mentor sở hữu | 204 |
+| API-05 | PUT course của Mentor khác | 403 |
+| API-06 | GET /api/courses/{id}/lessons sau enroll | 200 |
+| API-07 | POST lesson bởi Mentor sở hữu | 201 |
+| API-08 | PUT /api/lessons/{id} bởi Moderator hoặc Mentor sở hữu | 204 |
+| API-09 | PUT lesson bởi Student | 403 |
+| API-10 | POST discussion khi chưa enroll | 403 |
+| AI-01 | POST /api/ai/assistant action=ask | 200 khi cấu hình AI key |
+| AI-02 | action=summarize / quiz / explain | 200; quiz cần validate JSON trước khi chấm |
+
+## Performance & security
+- Gửi GET /api/courses?page=1&pageSize=50 lặp 100 lần, ghi p50/p95; pageSize phải được giới hạn 50.
+- Kiểm tra truy vấn list course dùng AsNoTracking, Select projection, Count/Skip/Take phía SQL; không tải toàn bộ bảng.
+- Bật EF Core command logging trong môi trường test, so sánh số query với 1 và 20 khóa học để tìm N+1.
+- Kiểm tra unique index Enrollment(StudentId,CourseId) và RefreshToken(TokenHash).
+- Thử refresh token reuse, token hết hạn, user inactive, không token (401), thiếu quyền (403), Mentor sửa lesson không sở hữu.
+
+## Postman
+Tạo environment biến baseUrl và accessToken. Login lấy accessToken; gửi header Authorization: Bearer {{accessToken}} cho endpoint protected. Các kết quả trong bảng là expected result; cần chạy thực tế trên SQL Server và ghi Actual Result, thời gian phản hồi, ảnh chụp trước khi nộp.
