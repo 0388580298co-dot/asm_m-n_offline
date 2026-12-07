@@ -1,0 +1,3 @@
+using AIStudyHub.Api.DTOs;using AIStudyHub.Api.Services;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Mvc;
+namespace AIStudyHub.Api.Controllers;
+[ApiController][Authorize][Route("api/ai")]public class AiController(IAiService ai,ILogger<AiController> log):ControllerBase{[HttpPost("assistant")]public async Task<IActionResult>Assistant(AiInput input,CancellationToken ct){var result=await ai.AskAsync(input,ct);log.LogInformation("AI action {Action}, user {User}, estimated tokens {Tokens}",input.Action,User.Identity?.Name,result.TokensEstimated);return Ok(result);}}
