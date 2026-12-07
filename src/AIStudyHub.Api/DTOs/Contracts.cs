@@ -1,0 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+namespace AIStudyHub.Api.DTOs;
+public record RegisterDto([Required,MaxLength(120)]string FullName,[Required,EmailAddress]string Email,[Required,MinLength(8)]string Password);
+public record LoginDto([Required,EmailAddress]string Email,[Required]string Password);
+public record RefreshDto([Required]string RefreshToken);
+public record TokenDto(string AccessToken,string RefreshToken,DateTime ExpiresAt,string Email,string FullName,IList<string> Roles);
+public record CourseInput([Required,MaxLength(160)]string Title,[Required,MinLength(20)]string Description,[Required]string Category,[RegularExpression("^(Beginner|Intermediate|Advanced)$")]string Level,[Range(0,100000000)]decimal Price,string? Thumbnail,bool IsPublished=false);
+public record CourseDto(int Id,string Title,string Description,string Category,string Level,decimal Price,string? Thumbnail,bool IsPublished,string MentorName,int TotalStudents,int TotalLessons,DateTime CreatedAt);
+public record LessonInput([Required,MaxLength(160)]string Title,[Required,MinLength(10)]string Content,[Range(1,1000)]int Order,[Range(1,600)]int DurationMinutes);
+public record LessonDto(int Id,int CourseId,string Title,string Content,int Order,int DurationMinutes);
+public record AiInput([Required]string Action,[Required]string Prompt,string? LessonContext);
+public record AiOutput(string Action,string Result,IReadOnlyList<QuizQuestion>? Quiz,int TokensEstimated);
+public record QuizQuestion(string Question,IReadOnlyList<string> Options,int CorrectIndex,string Explanation);
