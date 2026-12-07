@@ -1,7 +1,7 @@
 # TEST_CASES — AI Study Hub 2026
 
 ## Tài khoản seed
-Mật khẩu demo: StudyHub@2026
+Mật khẩu demo: `StudyHub@2026`
 - Admin: admin@aistudyhub.local
 - Moderator: moderator@aistudyhub.local
 - Mentor: mentor@aistudyhub.local
@@ -21,7 +21,7 @@ Mật khẩu demo: StudyHub@2026
 | AUTH-09 | POST /api/courses/{id}/enroll bằng Student | 200; enroll trùng 409 |
 | AUTH-10 | POST /api/courses bằng Student | 403 |
 
-## Course, lesson, discussion và AI
+## Course, lesson, progress, discussion và AI
 | ID | Request | Kỳ vọng |
 |---|---|---|
 | API-01 | GET /api/courses?page=1&pageSize=5&level=Beginner | 200, tối đa 5 dòng |
@@ -34,6 +34,16 @@ Mật khẩu demo: StudyHub@2026
 | API-08 | PUT /api/lessons/{id} bởi Moderator hoặc Mentor sở hữu | 204 |
 | API-09 | PUT lesson bởi Student | 403 |
 | API-10 | POST discussion khi chưa enroll | 403 |
+| API-11 | GET /api/courses/{id}/progress khi chưa enroll | 403 |
+| API-12 | GET /api/courses/{id}/progress sau enroll | 200, có danh sách bài và trạng thái |
+| API-13 | PUT /api/lessons/{id}/progress với isCompleted=true | 200, tiến độ khóa học tăng theo số bài hoàn thành |
+| API-14 | PUT lại progress với isCompleted=false | 200, tiến độ được tính lại giảm tương ứng |
+| API-15 | Đánh dấu bài học thuộc khóa học chưa đăng ký | 403 |
+| API-16 | GET discussion từ người không thuộc khóa học | 403 |
+| API-17 | POST discussion nội dung rỗng hoặc trên 2.000 ký tự | 400 |
+| API-18 | DELETE bài viết bởi tác giả | 204 |
+| API-19 | DELETE bài viết người khác bởi Student | 403 |
+| API-20 | DELETE bài viết bởi Moderator/Admin | 204 |
 | AI-01 | POST /api/ai/assistant action=ask | 200 khi cấu hình AI key |
 | AI-02 | action=summarize / quiz / explain | 200; quiz cần validate JSON trước khi chấm |
 
@@ -41,8 +51,10 @@ Mật khẩu demo: StudyHub@2026
 - Gửi GET /api/courses?page=1&pageSize=50 lặp 100 lần, ghi p50/p95; pageSize phải được giới hạn 50.
 - Kiểm tra truy vấn list course dùng AsNoTracking, Select projection, Count/Skip/Take phía SQL; không tải toàn bộ bảng.
 - Bật EF Core command logging trong môi trường test, so sánh số query với 1 và 20 khóa học để tìm N+1.
-- Kiểm tra unique index Enrollment(StudentId,CourseId) và RefreshToken(TokenHash).
+- Kiểm tra unique index Enrollment(StudentId,CourseId), LessonProgress(StudentId,LessonId) và RefreshToken(TokenHash).
 - Thử refresh token reuse, token hết hạn, user inactive, không token (401), thiếu quyền (403), Mentor sửa lesson không sở hữu.
+- Kiểm tra role Admin/Moderator có thể xóa bài thảo luận; Student chỉ xóa bài của chính mình.
+- Kiểm tra người dùng đã đăng nhập nhưng chưa đăng ký không thể đọc bài học, tiến độ hoặc thảo luận khóa học.
 
 ## Postman
-Tạo environment biến baseUrl và accessToken. Login lấy accessToken; gửi header Authorization: Bearer {{accessToken}} cho endpoint protected. Các kết quả trong bảng là expected result; cần chạy thực tế trên SQL Server và ghi Actual Result, thời gian phản hồi, ảnh chụp trước khi nộp.
+Tạo environment biến `baseUrl` và `accessToken`. Login lấy `accessToken`; gửi header `Authorization: Bearer {{accessToken}}` cho endpoint protected. Các kết quả trong bảng là expected result; cần chạy thực tế trên SQL Server và ghi Actual Result, thời gian phản hồi, ảnh chụp trước khi nộp.
