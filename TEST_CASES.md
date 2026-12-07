@@ -29,6 +29,10 @@ Mật khẩu demo: `StudyHub@2026`
 | API-01 | GET /api/courses?page=1&pageSize=5&level=Beginner | 200, tối đa 5 dòng |
 | API-02 | GET /api/courses?keyword=API&sort=newest | 200, tìm kiếm và sắp xếp |
 | API-03 | POST /api/courses bằng Mentor | 201 |
+| API-03a | GET /api/courses/managed bằng Mentor | 200, chỉ trả khóa học do Mentor sở hữu |
+| API-03b | POST /api/courses/{id}/publish bằng Mentor sở hữu | 200 |
+| API-03c | POST publish khóa học của Mentor khác | 403 |
+| API-03d | PUT course đặt isPublished=true khi thiếu quyền publish | 403 |
 | API-04 | PUT /api/courses/{id} bởi Mentor sở hữu | 204 |
 | API-05 | PUT course của Mentor khác | 403 |
 | API-06 | GET /api/courses/{id}/lessons sau enroll | 200 |
@@ -48,6 +52,12 @@ Mật khẩu demo: `StudyHub@2026`
 | API-20 | DELETE bài viết bởi Moderator/Admin | 204 |
 | AI-01 | POST /api/ai/assistant action=ask | 200 khi cấu hình AI key |
 | AI-02 | action=summarize / quiz / explain | 200; quiz cần validate JSON trước khi chấm |
+
+| UI-01 | Đăng ký bằng email mới và mật khẩu đúng policy | Tạo tài khoản Student, đăng nhập được |
+| UI-02 | Đăng ký email đã tồn tại | Hiển thị lỗi, không tạo bản ghi trùng |
+| UI-03 | Mentor mở Quản lý khóa học | Tạo khóa học, xem khóa của mình, thêm bài và xuất bản |
+| UI-04 | Admin mở Quản trị | Xem số liệu, đổi role, khóa/mở người dùng |
+| UI-05 | Student mở Trợ lý AI với API key hợp lệ | Hiển thị câu trả lời hoặc quiz có thể chấm điểm |
 
 ## Performance & security
 - Gửi GET /api/courses?page=1&pageSize=50 lặp 100 lần, ghi p50/p95; pageSize phải được giới hạn 50.
