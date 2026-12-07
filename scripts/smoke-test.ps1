@@ -1,6 +1,5 @@
 param([string]$BaseUrl = "https://localhost:7043")
 $ErrorActionPreference = "Stop"
-[System.Net.ServicePointManager]::ServerCertificateValidationCallback = { $true }
 function Assert($condition, $message) { if (-not $condition) { throw "FAIL: $message" }; Write-Host "PASS: $message" -ForegroundColor Green }
 Write-Host "AI Study Hub API smoke test: $BaseUrl" -ForegroundColor Cyan
 $health = Invoke-RestMethod "$BaseUrl/health"
