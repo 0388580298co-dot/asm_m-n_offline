@@ -73,7 +73,7 @@ Nếu chưa có API key, các chức năng AI sẽ trả thông báo chưa cấu
 ## Cấu hình database và lưu ý
 
 - Ứng dụng áp dụng migration SQL Server `202612070001_InitialCreate` bằng `Database.MigrateAsync()` khi khởi động, sau đó seed roles, tài khoản demo và khóa học mẫu.
-- Nếu bạn đã chạy phiên bản cũ dùng `EnsureCreated`, hãy xóa database demo `AIStudyHub2026` trong SQL Server Object Explorer trước lần chạy phiên bản migration đầu tiên. Không xóa database chứa dữ liệu thật.
+- Nếu bạn đã chạy phiên bản cũ dùng `EnsureCreated`, migration baseline sẽ bỏ qua các bảng đã tồn tại và tạo những bảng còn thiếu. Hãy sao lưu database trước khi chạy; nếu schema cũ đã bị chỉnh sửa khác với model hiện tại, nên tạo database demo mới để tránh xung đột.
 - Migration baseline hiện có thể khởi tạo database mới. Migration baseline đã có cho database mới. Khi phát triển các phiên bản tiếp theo, cần tạo và commit EF Core Model Snapshot tương ứng trước khi scaffold migration tiếp theo; kiểm thử nâng cấp từ schema cũ trước khi triển khai thật.
 - Có thể ghi đè secret bằng biến môi trường: `Jwt__Key` (chuỗi ngẫu nhiên dài tối thiểu 32 ký tự), `Ai__ApiKey`, `ConnectionStrings__DefaultConnection`. Không dùng tài khoản demo, JWT key mẫu hoặc cấu hình mặc định cho môi trường production.
 - Cần chạy kiểm thử tích hợp trên SQL Server thực tế trước khi nghiệm thu; GitHub Actions hiện kiểm tra biên dịch .NET, không thay thế kiểm thử database/API.
