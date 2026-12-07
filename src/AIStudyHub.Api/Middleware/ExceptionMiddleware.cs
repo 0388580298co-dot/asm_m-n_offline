@@ -1,0 +1,3 @@
+using System.Text.Json;
+namespace AIStudyHub.Api.Middleware;
+public class ExceptionMiddleware(RequestDelegate next,ILogger<ExceptionMiddleware> logger){public async Task InvokeAsync(HttpContext c){try{await next(c);}catch(Exception ex){logger.LogError(ex,"Request error");var status=ex switch{ArgumentException=>400,KeyNotFoundException=>404,UnauthorizedAccessException=>403,_=>500};c.Response.StatusCode=status;c.Response.ContentType="application/json";await c.Response.WriteAsync(JsonSerializer.Serialize(new{message=status==500?"Đã xảy ra lỗi hệ thống.":ex.Message,statusCode=status,timestamp=DateTime.UtcNow}));}}}
