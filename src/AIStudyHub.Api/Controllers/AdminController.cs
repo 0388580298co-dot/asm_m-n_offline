@@ -1,0 +1,8 @@
+using AIStudyHub.Api.Entities;using Microsoft.AspNetCore.Authorization;using Microsoft.AspNetCore.Identity;using Microsoft.AspNetCore.Mvc;using Microsoft.EntityFrameworkCore;
+namespace AIStudyHub.Api.Controllers;
+[ApiController][Route("api/admin")][Authorize(Roles="Admin")]public class AdminController(UserManager<ApplicationUser> users):ControllerBase{
+[HttpGet("users")]public async Task<IActionResult>Users(int page=1,int pageSize=20){page=Math.Max(1,page);pageSize=Math.Clamp(pageSize,1,100);var q=users.Users.AsNoTracking().OrderBy(u=>u.CreatedAt);var total=await q.CountAsync();var data=await q.Skip((page-1)*pageSize).Take(pageSize).ToListAsync();var items=new List<object>();foreach(var u in data)items.Add(new{id=u.Id,u.Email,u.FullName,u.IsActive,roles=await users.GetRolesAsync(u)});return Ok(new{items,page,pageSize,total});}
+[HttpPut("users/{id}/active")]public async Task<IActionResult>Active(string id,[FromBody]ActiveInput d){var u=await users.FindByIdAsync(id);if(u==null)return NotFound();u.IsActive=d.IsActive;await users.UpdateAsync(u);return Ok(new{u.Id,u.IsActive});}
+[HttpPut("users/{id}/role")]public async Task<IActionResult>Role(string id,[FromBody]RoleInput d){if(!new[]{"Admin","Moderator","Mentor","Student"}.Contains(d.Role))return BadRequest();var u=await users.FindByIdAsync(id);if(u==null)return NotFound();await users.RemoveFromRolesAsync(u,await users.GetRolesAsync(u));await users.AddToRoleAsync(u,d.Role);return Ok(new{u.Id,role=d.Role});}
+public record ActiveInput(bool IsActive);public record RoleInput(string Role);
+}
