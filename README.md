@@ -66,7 +66,15 @@ Dự án đã được đặt mặc định để gọi Google Gemini qua giao d
 - Model mặc định: `gemini-3.5-flash-lite`
 - API key: **không lưu trong Git**. Tạo key tại [Google AI Studio](https://aistudio.google.com/apikey).
 
-Sau khi tạo API key, mở PowerShell tại thư mục dự án và chạy:
+Sau khi tạo API key, cách đơn giản và an toàn hơn là chạy script có sẵn:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run-with-gemini.ps1
+```
+
+Script sẽ hỏi API key theo dạng nhập ẩn (không hiện ký tự), chỉ giữ key trong biến môi trường của tiến trình đang chạy và tự xóa biến khi ứng dụng dừng. Không cần ghi key vào file cấu hình.
+
+Cách chạy thủ công nếu muốn:
 
 ```powershell
 $env:Ai__ApiKey="DAN_API_KEY_GEMINI_CUA_BAN_VAO_DAY"
