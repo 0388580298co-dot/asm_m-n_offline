@@ -58,17 +58,26 @@ Mật khẩu chung: `StudyHub@2026`
 
 Tài khoản demo và 28 khóa học mẫu (mỗi khóa có 3 bài học) được bổ sung tự động khi ứng dụng khởi động; khóa học đã tồn tại không bị tạo trùng.
 
-## Cấu hình AI
+## Cấu hình AI (Google Gemini)
 
-Không commit API key lên Git. Có thể cấu hình biến môi trường trước khi chạy:
+Dự án đã được đặt mặc định để gọi Google Gemini qua giao diện API tương thích OpenAI:
 
-PowerShell:
+- Base URL: `https://generativelanguage.googleapis.com/v1beta/openai/`
+- Model mặc định: `gemini-3.5-flash-lite`
+- API key: **không lưu trong Git**. Tạo key tại [Google AI Studio](https://aistudio.google.com/apikey).
+
+Sau khi tạo API key, mở PowerShell tại thư mục dự án và chạy:
+
 ```powershell
-$env:Ai__ApiKey="YOUR_API_KEY"
+$env:Ai__ApiKey="DAN_API_KEY_GEMINI_CUA_BAN_VAO_DAY"
 dotnet run --project src/AIStudyHub.Api
-``
+```
 
-Nếu chưa có API key, trợ lý tự chuyển sang chế độ ngoại tuyến: tóm tắt nội dung, giải thích/trích ý theo văn bản nhập và tạo quiz từ tài liệu. Hỏi đáp kiến thức mở cần API key AI trực tuyến.
+Nếu ứng dụng đang chạy trong Visual Studio, hãy đóng phiên chạy hiện tại, mở **View > Terminal** tại thư mục dự án, đặt biến môi trường trong terminal rồi chạy lệnh trên. Biến môi trường chỉ áp dụng cho tiến trình được khởi chạy từ terminal đó.
+
+Không dán API key vào mã JavaScript, không commit key lên GitHub và không gửi key trong ảnh chụp màn hình. Nếu key từng bị công khai, hãy thu hồi và tạo key mới.
+
+Khi chưa có key, AI vẫn dùng chế độ ngoại tuyến hiện có. Hạn mức miễn phí Gemini phụ thuộc tài khoản, model, khu vực và chính sách hiện hành; không đảm bảo mọi tài khoản đều được cấp free tier. Nếu gặp lỗi 403/429, kiểm tra trạng thái dự án, model và hạn mức trong Google AI Studio.
 
 ## Cấu hình database và lưu ý
 
