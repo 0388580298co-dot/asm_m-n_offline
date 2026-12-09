@@ -10,8 +10,8 @@ Nền tảng học tập trực tuyến tích hợp AI, xây dựng bằng **ASP
 - Quản lý bài học theo khóa học; học viên xem bài học sau khi đăng ký.
 - Theo dõi tiến độ từng bài: đánh dấu hoàn thành hoặc bỏ hoàn thành; tự tính phần trăm tiến độ khóa học.
 - Thảo luận theo khóa học; giới hạn 2.000 ký tự; chủ bài viết, Moderator và Admin có thể xóa.
-- Dashboard thống kê, quản trị người dùng, đổi vai trò và khóa/mở tài khoản.
-- AI assistant: hỏi đáp, tóm tắt, tạo quiz và giải thích. Cần API key AI riêng.
+- Dashboard thống kê, quản trị người dùng, lọc tài khoản theo tên/email, đổi vai trò và khóa/mở tài khoản.
+- AI assistant: hỏi đáp, tóm tắt, tạo quiz và giải thích; có chế độ ngoại tuyến dựa trên nội dung người học nhập. Muốn hỏi đáp bằng mô hình AI trực tuyến cần API key riêng.
 - Giao diện responsive có đăng ký/đăng nhập, trang khóa học, khóa học của tôi, quản lý khóa học dành cho Mentor, học bài, thảo luận, làm quiz AI và quản trị người dùng.
 - Bộ test case và báo cáo sử dụng AI ở thư mục gốc.
 
@@ -56,7 +56,7 @@ Mật khẩu chung: `StudyHub@2026`
 | Mentor | mentor@aistudyhub.local |
 | Student | student@aistudyhub.local |
 
-Tài khoản và khóa học mẫu được tạo tự động khi ứng dụng khởi động lần đầu.
+Tài khoản demo và 28 khóa học mẫu (mỗi khóa có 3 bài học) được bổ sung tự động khi ứng dụng khởi động; khóa học đã tồn tại không bị tạo trùng.
 
 ## Cấu hình AI
 
@@ -68,7 +68,7 @@ $env:Ai__ApiKey="YOUR_API_KEY"
 dotnet run --project src/AIStudyHub.Api
 ``
 
-Nếu chưa có API key, các chức năng AI sẽ trả thông báo chưa cấu hình; các chức năng học tập thông thường vẫn hoạt động.
+Nếu chưa có API key, trợ lý tự chuyển sang chế độ ngoại tuyến: tóm tắt nội dung, giải thích/trích ý theo văn bản nhập và tạo quiz từ tài liệu. Hỏi đáp kiến thức mở cần API key AI trực tuyến.
 
 ## Cấu hình database và lưu ý
 
