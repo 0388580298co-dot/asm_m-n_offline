@@ -70,3 +70,18 @@ Mật khẩu demo: `StudyHub@2026`
 
 ## Postman
 Tạo environment biến `baseUrl` và `accessToken`. Login lấy `accessToken`; gửi header `Authorization: Bearer {{accessToken}}` cho endpoint protected. Các kết quả trong bảng là expected result; cần chạy thực tế trên SQL Server và ghi Actual Result, thời gian phản hồi, ảnh chụp trước khi nộp.
+
+
+## Kiểm thử bổ sung giao diện và dữ liệu mẫu
+
+| ID | Chức năng | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| TC_AI_006 | AI ngoại tuyến | Không cấu hình Ai__ApiKey, nhập nội dung và chọn Tóm tắt | Trả về phần tóm tắt từ văn bản, không báo lỗi máy chủ |
+| TC_AI_007 | Tạo quiz ngoại tuyến | Không cấu hình API key, nhập nội dung và chọn Tạo câu hỏi | Trả về tối đa 5 câu, mỗi câu có 4 lựa chọn và chấm điểm được |
+| TC_AI_008 | Hỏi đáp ngoại tuyến | Không cấu hình API key, đặt câu hỏi khi không có ngữ cảnh | Hiển thị hướng dẫn cung cấp tài liệu, không giả vờ là AI trực tuyến |
+| TC_MINE_004 | Khóa học của Mentor | Đăng nhập Mentor, mở Khóa học của tôi | Hiển thị các khóa học do Mentor tạo |
+| TC_MINE_005 | Khóa học của Student | Đăng nhập Student đã đăng ký khóa học | Hiển thị khóa học, tiến độ và nút Vào học |
+| TC_ADMIN_004 | Lọc người dùng | Đăng nhập Admin, nhập tên/email ở ô tìm kiếm | Chỉ hiển thị hàng khớp từ khóa |
+| TC_ADMIN_005 | Phân trang người dùng | Mở trang quản trị khi có nhiều tài khoản | Hiển thị số lượng tài khoản và danh sách tối đa 100 tài khoản đầu |
+| TC_COURSE_006 | Seed khóa học | Khởi động ứng dụng với database chưa có đủ danh mục | Bổ sung các khóa học còn thiếu, không tạo bản ghi trùng theo tên |
+| TC_COURSE_007 | Index khóa học | Khởi động database mới trên SQL Server | Migration tạo index trên Category/Level thành công |
