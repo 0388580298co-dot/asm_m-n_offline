@@ -145,9 +145,30 @@ public static class DbInitializer
             ("Web accessibility và UX", "Thiết kế giao diện dễ tiếp cận với semantic HTML, keyboard navigation và WCAG.", "Thiết kế web", "Intermediate", "photo-1559028012-481c04fa702d"),
             ("GraphQL API thực hành", "Thiết kế schema, query, mutation, resolver và kết nối frontend với GraphQL.", "Lập trình", "Advanced", "photo-1558494949-ef010cbdcc31"),
             ("Microservices với .NET", "Thiết kế dịch vụ độc lập, giao tiếp service, logging và triển khai hệ thống .NET.", "Lập trình", "Advanced", "photo-1518770660439-4636190af475")
+,
+            ("Entity Framework Core chuyên sâu", "Làm chủ LINQ, relationship, migration, transaction và tối ưu truy vấn EF Core.", "Cơ sở dữ liệu", "Advanced", "photo-1544383835-bda2bc66a55d"),
+            ("PostgreSQL từ cơ bản đến nâng cao", "Thiết kế schema, kiểu dữ liệu, join, index và tối ưu truy vấn PostgreSQL.", "Cơ sở dữ liệu", "Intermediate", "photo-1544383835-bda2bc66a55d"),
+            ("Firebase phát triển ứng dụng", "Tích hợp Authentication, Firestore, Storage và hosting cho ứng dụng web/mobile.", "Lập trình", "Intermediate", "photo-1607252650355-f7fd0460ccdb"),
+            ("Supabase backend nhanh chóng", "Xây dựng backend với PostgreSQL, Auth, Storage, realtime và Row Level Security.", "Lập trình", "Intermediate", "photo-1558494949-ef010cbdcc31"),
+            ("GitHub Actions tự động hóa", "Tạo workflow CI, chạy test, build artifact và triển khai ứng dụng tự động.", "Công cụ", "Intermediate", "photo-1556075798-4825dfaaf498"),
+            ("Nền tảng mạng máy tính CCNA", "Thực hành switching, routing, VLAN, subnetting và xử lý sự cố mạng.", "Mạng máy tính", "Intermediate", "photo-1451187580459-43490279c0fa"),
+            ("Quản trị hệ thống Windows Server", "Quản lý user, domain, DNS, DHCP, policy và tài nguyên máy chủ.", "Mạng máy tính", "Intermediate", "photo-1518770660439-4636190af475"),
+            ("Cloud Native và kiến trúc ứng dụng", "Tìm hiểu container, service discovery, observability và mô hình cloud native.", "Điện toán đám mây", "Advanced", "photo-1451187580459-43490279c0fa"),
+            ("Google Cloud Platform căn bản", "Làm quen IAM, Compute Engine, Cloud Storage và triển khai dịch vụ trên GCP.", "Điện toán đám mây", "Beginner", "photo-1451187580459-43490279c0fa"),
+            ("Phân tích dữ liệu với Python nâng cao", "Xử lý dữ liệu lớn hơn, feature engineering và xây dựng báo cáo phân tích.", "Dữ liệu", "Advanced", "photo-1551288049-bebda4e38f71"),
+            ("Looker Studio tạo báo cáo", "Kết nối nguồn dữ liệu, thiết kế dashboard và chia sẻ báo cáo tương tác.", "Dữ liệu", "Beginner", "photo-1460925895917-afdab827c52f"),
+            ("Data Warehouse và ETL", "Tìm hiểu mô hình dữ liệu, pipeline ETL, staging và kho dữ liệu phân tích.", "Dữ liệu", "Advanced", "photo-1551288049-bebda4e38f71"),
+            ("AI Agent và tự động hóa quy trình", "Thiết kế agent, công cụ, bộ nhớ và quy trình tự động hóa tác vụ bằng AI.", "Trí tuệ nhân tạo", "Advanced", "photo-1677442136019-21780ecad995"),
+            ("RAG xây dựng chatbot tri thức", "Xây dựng hệ thống hỏi đáp tài liệu với embedding, vector search và retrieval.", "Trí tuệ nhân tạo", "Advanced", "photo-1677442136019-21780ecad995"),
+            ("Fine-tuning mô hình ngôn ngữ", "Tìm hiểu dữ liệu huấn luyện, chuẩn bị tập dữ liệu và đánh giá mô hình tinh chỉnh.", "Trí tuệ nhân tạo", "Advanced", "photo-1485827404703-89b55fcc595e"),
+            ("AI tạo ảnh và thiết kế nội dung", "Ứng dụng công cụ tạo sinh để phát triển ý tưởng hình ảnh và nội dung sáng tạo.", "Trí tuệ nhân tạo", "Beginner", "photo-1686191128892-3b3f7a6c9c58"),
+            ("OWASP API Security", "Bảo vệ API bằng xác thực, phân quyền, validation, rate limit và logging.", "An toàn thông tin", "Advanced", "photo-1563013544-824ae1b704d3"),
+            ("Bảo mật dữ liệu và quyền riêng tư", "Quản lý dữ liệu cá nhân, mã hóa, phân quyền truy cập và nguyên tắc privacy by design.", "An toàn thông tin", "Intermediate", "photo-1550751827-4bd374c3f58b"),
+            ("ISTQB Foundation ôn luyện", "Hệ thống hóa nguyên lý kiểm thử, quy trình test, kỹ thuật thiết kế và quản lý lỗi.", "Kiểm thử", "Beginner", "photo-1516321318423-f06f85e504b3"),
+            ("Test automation với Playwright", "Viết end-to-end test, locator, fixtures, trace và chạy kiểm thử đa trình duyệt.", "Kiểm thử", "Intermediate", "photo-1516321318423-f06f85e504b3")
         };
 
-        foreach (var item in catalog
+        foreach (var item in catalog)
         {
             var existing = await db.Courses.FirstOrDefaultAsync(c => c.Title == item.Title);
             var thumbnail = "https://images.unsplash.com/" + item.Image + "?auto=format&fit=crop&w=1000&q=85";
