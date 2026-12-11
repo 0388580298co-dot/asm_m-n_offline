@@ -124,9 +124,30 @@ public static class DbInitializer
             ("Phân tích nghiệp vụ BA", "Thu thập yêu cầu, mô hình hóa quy trình, viết user story và tài liệu đặc tả.", "Quản lý dự án", "Intermediate", "photo-1454165804606-c3d57bc86b40"),
             ("UML và phân tích thiết kế hệ thống", "Thực hành use case, activity, sequence và class diagram cho dự án.", "Quản lý dự án", "Intermediate", "photo-1454165804606-c3d57bc86b40"),
             ("Scrum Master thực hành", "Điều phối sprint, quản lý backlog, hỗ trợ nhóm và cải tiến quy trình Agile.", "Quản lý dự án", "Intermediate", "photo-1454165804606-c3d57bc86b40")
+,
+            ("Phát triển ứng dụng iOS với Swift", "Làm quen Swift, SwiftUI, điều hướng và xây dựng ứng dụng iOS hoàn chỉnh.", "Lập trình", "Intermediate", "photo-1512941937669-90a1b58e7e9"),
+            ("C++ lập trình nền tảng", "Nắm cú pháp C++, con trỏ, bộ nhớ, class và cách biên dịch chương trình.", "Lập trình", "Beginner", "photo-1515879218367-8466d910aaa4"),
+            ("Go ngôn ngữ lập trình backend", "Xây dựng dịch vụ backend với Go, goroutine, channel và HTTP server.", "Lập trình", "Intermediate", "photo-1516321318423-f06f85e504b3"),
+            ("Rust căn bản và thực hành", "Tìm hiểu ownership, borrowing, struct, enum và xử lý lỗi trong Rust.", "Lập trình", "Intermediate", "photo-1516116216624-53e697fedbea"),
+            ("Lập trình game 2D với Unity", "Tạo game 2D với scene, physics, animation, input và quản lý trạng thái.", "Lập trình", "Beginner", "photo-1550745165-9bc0b252726f"),
+            ("Unreal Engine nhập môn", "Khám phá level, material, lighting và Blueprint để tạo trải nghiệm 3D.", "Thiết kế", "Beginner", "photo-1535223289827-42f1e9919769"),
+            ("Blender thiết kế 3D căn bản", "Thực hành modeling, vật liệu, ánh sáng, camera và render sản phẩm 3D.", "Thiết kế", "Beginner", "photo-1634017839464-5c339ebe3cb4"),
+            ("Adobe Photoshop thực chiến", "Chỉnh sửa ảnh, layer, mask, typography và thiết kế ấn phẩm truyền thông.", "Thiết kế", "Beginner", "photo-1572044162444-ad60f128bdea"),
+            ("Adobe Illustrator cho thiết kế", "Thiết kế vector, logo, icon, infographic và bộ nhận diện thương hiệu.", "Thiết kế", "Beginner", "photo-1561070791-2526d30994b5"),
+            ("Premiere Pro dựng video", "Biên tập video, cắt ghép, âm thanh, màu sắc và xuất bản nội dung chuyên nghiệp.", "Thiết kế", "Intermediate", "photo-1574717024653-61fd2cf4d44d"),
+            ("After Effects đồ họa chuyển động", "Tạo motion graphic, animation chữ, hiệu ứng và compositing cơ bản.", "Thiết kế", "Intermediate", "photo-1536240478700-b869070f9279"),
+            ("Thiết kế thương hiệu và logo", "Xây dựng concept, hệ thống nhận diện, logo và guideline thương hiệu.", "Thiết kế", "Intermediate", "photo-1558655146-9f40138edfeb"),
+            ("Nhiếp ảnh căn bản", "Làm chủ khẩu độ, tốc độ, ISO, bố cục và ánh sáng khi chụp ảnh.", "Thiết kế", "Beginner", "photo-1452587925148-ce544e77e70d"),
+            ("Quay dựng video bằng điện thoại", "Lên kịch bản, bố cục khung hình, ánh sáng và dựng video ngắn bằng smartphone.", "Thiết kế", "Beginner", "photo-1492619375914-88005aa9e8fb"),
+            ("Figma Design System nâng cao", "Xây dựng component, variant, token, auto layout và thư viện thiết kế dùng chung.", "Thiết kế", "Advanced", "photo-1586717791821-3f44a563fa4c"),
+            ("Next.js xây dựng website hiện đại", "Phát triển ứng dụng React với routing, rendering, data fetching và tối ưu SEO.", "Thiết kế web", "Advanced", "photo-1618477388954-7852f32655ec"),
+            ("Sass và kiến trúc CSS", "Tổ chức stylesheet, biến, mixin, responsive layout và quy chuẩn CSS dễ bảo trì.", "Thiết kế web", "Intermediate", "photo-1507721999472-8ed4421c4af2"),
+            ("Web accessibility và UX", "Thiết kế giao diện dễ tiếp cận với semantic HTML, keyboard navigation và WCAG.", "Thiết kế web", "Intermediate", "photo-1559028012-481c04fa702d"),
+            ("GraphQL API thực hành", "Thiết kế schema, query, mutation, resolver và kết nối frontend với GraphQL.", "Lập trình", "Advanced", "photo-1558494949-ef010cbdcc31"),
+            ("Microservices với .NET", "Thiết kế dịch vụ độc lập, giao tiếp service, logging và triển khai hệ thống .NET.", "Lập trình", "Advanced", "photo-1518770660439-4636190af475")
         };
 
-        foreach (var item in catalog)
+        foreach (var item in catalog
         {
             var existing = await db.Courses.FirstOrDefaultAsync(c => c.Title == item.Title);
             var thumbnail = "https://images.unsplash.com/" + item.Image + "?auto=format&fit=crop&w=1000&q=85";
