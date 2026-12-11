@@ -111,3 +111,11 @@ Khi chưa có key, AI vẫn dùng chế độ ngoại tuyến hiện có. Hạn 
 ## Kiểm thử
 
 Xem `TEST_CASES.md`. Có thể chạy smoke test trên Windows sau khi khởi động ứng dụng: `powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1 -BaseUrl https://localhost:7043`. Nếu URL thực tế khác, truyền URL đang hiển thị trong terminal. Ghi kết quả thực tế, response body, thời gian phản hồi và ảnh chụp màn hình sau khi chạy trên môi trường của người kiểm thử.
+
+
+## Giao diện và thư viện khóa học
+
+- Giao diện đã được làm mới theo phong cách nền tảng EdTech hiện đại, có sidebar điều hướng, dashboard, thẻ thống kê, chế độ sáng/tối và bố cục responsive.
+- Thư viện dữ liệu seed hiện có **108 khóa học** thuộc nhiều nhóm: lập trình, thiết kế, dữ liệu, AI, cloud, mạng máy tính, an toàn thông tin và kiểm thử.
+- Ảnh bìa khóa học sử dụng ảnh Unsplash chất lượng cao; hệ thống có ảnh dự phòng khi ảnh chính không tải được.
+- Các khóa học mới được thêm tự động khi chạy ứng dụng và hoàn tất bước khởi tạo cơ sở dữ liệu.
