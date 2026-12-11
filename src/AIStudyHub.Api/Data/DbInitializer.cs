@@ -82,7 +82,7 @@ public static class DbInitializer
             ("Quản lý dự án Agile và Scrum", "Lập kế hoạch sprint, backlog, daily meeting và retrospective.", "Quản lý dự án", "Intermediate", "photo-1454165804606-c3d57bc86b40"),
             ("Cấu trúc dữ liệu và giải thuật", "Rèn tư duy thuật toán với mảng, danh sách, tìm kiếm và sắp xếp.", "Lập trình", "Advanced", "photo-1515879218367-8466d910aaa4"),
             ("Lập trình hướng đối tượng", "Thiết kế phần mềm bằng class, interface, kế thừa và đa hình.", "Lập trình", "Intermediate", "photo-1516321318423-f06f85e504b3"),
-            ("Xây dựng portfolio cá nhân", "Tạo website giới thiệu bản thân và dự án để ứng tuyển thực tập.", "Phát triển nghề nghiệp", "Beginner", "photo-1498050108023-c5249f4df085")
+            ("Xây dựng portfolio cá nhân", "Tạo website giới thiệu bản thân và dự án để ứng tuyển thực tập.", "Phát triển nghề nghiệp", "Beginner", "photo-1498050108023-c5249f4df085"),
 
             ("TypeScript toàn tập", "Nắm vững kiểu dữ liệu, interface, generics và ứng dụng TypeScript trong dự án thực tế.", "Lập trình", "Intermediate", "photo-1516116216624-53e697fedbea"),
             ("Vue.js 3 và Composition API", "Xây dựng giao diện hiện đại với component, reactive state, composable và Vue Router.", "Thiết kế web", "Intermediate", "photo-1633356122544-f134324a6cee"),
