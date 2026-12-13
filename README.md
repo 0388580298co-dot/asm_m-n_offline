@@ -119,3 +119,29 @@ Xem `TEST_CASES.md`. Có thể chạy smoke test trên Windows sau khi khởi đ
 - Thư viện dữ liệu seed hiện có **108 khóa học** thuộc nhiều nhóm: lập trình, thiết kế, dữ liệu, AI, cloud, mạng máy tính, an toàn thông tin và kiểm thử.
 - Ảnh bìa khóa học sử dụng ảnh Unsplash chất lượng cao; hệ thống có ảnh dự phòng khi ảnh chính không tải được.
 - Các khóa học mới được thêm tự động khi chạy ứng dụng và hoàn tất bước khởi tạo cơ sở dữ liệu.
+
+
+## Cập nhật giao diện và khả năng sử dụng (nhánh upgrade/exam-readiness)
+
+- Thư viện khóa học hiển thị 12 khóa học mỗi trang, có nút trang trước/trang sau và tổng số kết quả. Người học có thể truy cập đầy đủ các khóa học thay vì chỉ xem 100 dòng đầu.
+- Bổ sung lọc theo danh mục, cấp độ và từ khóa; nhấn Enter để tìm nhanh.
+- Số lượng khóa học trên dashboard được lấy từ API, không còn là số liệu viết cứng trong giao diện.
+- Mentor/Admin có thể mở màn hình chỉnh sửa thông tin khóa học và xóa khóa học ngay tại khu vực quản lý.
+- Form đăng nhập không điền sẵn email/mật khẩu demo. Tài khoản mẫu vẫn được ghi ở phần Tài khoản demo để dùng khi trình diễn.
+- Bổ sung trạng thái focus bàn phím, bố cục phân trang trên màn hình nhỏ và giới hạn chiều cao nội dung thẻ khóa học.
+- Trợ lý AI mô tả đúng giới hạn: không có API key thì dùng xử lý văn bản ngoại tuyến; nếu nhà cung cấp AI lỗi thì hiển thị lỗi, không tự nhận đã chuyển sang AI ngoại tuyến.
+
+**Lưu ý:** Các thay đổi trên đã được ghi vào nhánh riêng. Cần chạy `dotnet build AIStudyHub.sln`, khởi động ứng dụng và thực hiện các test case mới trên SQL Server/LocalDB trước khi gộp vào `main` hoặc đem đi thi.
+
+
+## Cập nhật giao diện và khả năng sử dụng (nhánh upgrade/exam-readiness)
+
+- Thư viện khóa học hiển thị 12 khóa học mỗi trang, có nút trang trước/trang sau và tổng số kết quả. Người học có thể truy cập đầy đủ các khóa học thay vì chỉ xem 100 dòng đầu.
+- Bổ sung lọc theo danh mục, cấp độ và từ khóa; nhấn Enter để tìm nhanh.
+- Số lượng khóa học trên dashboard được lấy từ API, không còn là số liệu viết cứng trong giao diện.
+- Mentor/Admin có thể mở màn hình chỉnh sửa thông tin khóa học và xóa khóa học ngay tại khu vực quản lý.
+- Form đăng nhập không điền sẵn email/mật khẩu demo. Tài khoản mẫu vẫn được ghi ở phần Tài khoản demo để dùng khi trình diễn.
+- Bổ sung trạng thái focus bàn phím, bố cục phân trang trên màn hình nhỏ và giới hạn chiều cao nội dung thẻ khóa học.
+- Trợ lý AI mô tả đúng giới hạn: không có API key thì dùng xử lý văn bản ngoại tuyến; nếu nhà cung cấp AI lỗi thì hiển thị lỗi, không tự nhận đã chuyển sang AI ngoại tuyến.
+
+**Lưu ý:** Các thay đổi trên đã được ghi vào nhánh riêng. Cần chạy `dotnet build AIStudyHub.sln`, khởi động ứng dụng và thực hiện các test case mới trên SQL Server/LocalDB trước khi gộp vào `main` hoặc đem đi thi.
