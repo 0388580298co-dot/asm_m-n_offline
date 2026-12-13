@@ -85,3 +85,21 @@ Tạo environment biến `baseUrl` và `accessToken`. Login lấy `accessToken`;
 | TC_ADMIN_005 | Phân trang người dùng | Mở trang quản trị khi có nhiều tài khoản | Hiển thị số lượng tài khoản và danh sách tối đa 100 tài khoản đầu |
 | TC_COURSE_006 | Seed khóa học | Khởi động ứng dụng với database chưa có đủ danh mục | Bổ sung các khóa học còn thiếu, không tạo bản ghi trùng theo tên |
 | TC_COURSE_007 | Index khóa học | Khởi động database mới trên SQL Server | Migration tạo index trên Category/Level thành công |
+
+
+## Kiểm thử nâng cấp giao diện — nhánh upgrade/exam-readiness
+
+| ID | Chức năng | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| UI-06 | Phân trang thư viện | Mở thư viện, chuyển trang tiếp theo | Hiển thị tối đa 12 khóa học/trang; không lặp khóa học giữa các trang |
+| UI-07 | Truy cập đủ dữ liệu | Đi đến trang cuối của thư viện | Có thể xem khóa học vượt quá 100 bản ghi nếu dữ liệu có hơn 100 khóa |
+| UI-08 | Lọc danh mục | Nhập một danh mục có trong dữ liệu rồi nhấn Enter | Chỉ hiện khóa học thuộc danh mục tương ứng |
+| UI-09 | Kết hợp bộ lọc | Chọn cấp độ, nhập từ khóa và tìm kiếm | API trả kết quả thỏa đồng thời các điều kiện |
+| UI-10 | Số liệu dashboard | Mở Tổng quan | Tổng khóa học hiển thị bằng totalItems từ API |
+| UI-11 | Chỉnh sửa khóa học | Mentor chỉnh sửa khóa học do mình sở hữu | API trả 204; thông tin mới hiển thị sau khi tải lại |
+| UI-12 | Chặn sửa khóa học người khác | Mentor thử sửa khóa học không sở hữu | API trả 403 |
+| UI-13 | Xóa khóa học | Chủ sở hữu hoặc Admin xóa khóa học | API trả 204; khóa học không còn trong danh sách quản lý |
+| UI-14 | Không lộ thông tin đăng nhập demo | Mở hộp thoại đăng nhập trên trình duyệt mới | Email và mật khẩu để trống, không tự điền mật khẩu demo |
+| UI-15 | Trợ lý AI khi nhà cung cấp lỗi | Có API key nhưng nhà cung cấp trả lỗi | Giao diện hiển thị thông báo lỗi, không hiển thị như câu trả lời AI thành công |
+
+Các test case UI-06 đến UI-15 là kịch bản cần chạy thực tế; chưa được đánh dấu Passed cho đến khi có kết quả thực thi và ảnh chụp.
